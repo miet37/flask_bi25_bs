@@ -20,7 +20,6 @@ ITEM_LIMIT = 5
 
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask import stream_with_context, Response, jsonify
-from flask_bootstrap import Bootstrap5
 from datetime import datetime
 
 # pip install Flask-SQLAlchemy
@@ -42,8 +41,6 @@ log = logging.getLogger('werkzeug')
 log.addFilter(Filter304())
 # ----------------------------------
 
-app.config['BOOTSTRAP_SERVE_LOCAL'] = True
-app.config['BOOTSTRAP_BOOTSWATCH_THEME'] = 'Sandstone'
 app.config["DEBUG"] = True
 app.config['UPLOAD_FOLDER'] = 'static/media'
 app.config['UPLOAD_FOLDER_DATA'] = 'static/data'
@@ -57,8 +54,6 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 # -----------------------------------------------------------------
 
 ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'gif', 'csv'}
-
-bootstrap = Bootstrap5(app)
 
 # initialize db with app --
 db.init_app(app)
